@@ -1,0 +1,34 @@
+# Ambientes Virtuais (venv)
+**/venv/
+**/env/
+**/.venv/
+**/ENV/
+
+# Arquivos de Configuração Sensíveis (NUNCA subir para o GitHub)
+**/.env
+*/.env
+**/trello_credentials.json
+
+# Cache do Python e Compilação
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Logs e Dados Temporários
+*.log
+/tmp/agents_log/
+.adk/
+.agents_data/
+
+# Sistema Operacional (Linux/macOS)
+.DS_Store
+.directory
+.nfs*
+
+# Editores de Texto e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
