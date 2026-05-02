@@ -3,7 +3,10 @@ import requests
 from dotenv import load_dotenv
 from google.adk.agents.llm_agent import Agent
 
-load_dotenv()
+# Carrega o arquivo .env localizado no mesmo diretório deste módulo (trello/.env)
+# override=True garante que sobrescreve variáveis já definidas no ambiente
+dotenv_path = os.path.join(os.path.dirname(__file__), '.env')
+load_dotenv(dotenv_path, override=True)
 
 # 1. Definição da Ferramenta
 def create_trello_card(name: str, desc: str, idList: str = None):
@@ -16,7 +19,23 @@ def create_trello_card(name: str, desc: str, idList: str = None):
         'desc': desc
     }
     response = requests.post(url, params=query)
-    return response.json()
+    # Debug / validação: exponha status e corpo em caso de erro
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        print(f"Trello API error (status={response.status_code}): {response.text}")
+        raise
+
+    try:
+        data = response.json()
+    except ValueError:
+        # Resposta não é JSON
+        print(f"Resposta inesperada da Trello API: {response.text}")
+        raise
+
+    # Log básico de sucesso
+    print(f"Card criado no Trello: id={data.get('id')} url={data.get('url')}")
+    return data
 
 # 2. Onde as instruções devem estar:
 TRELLO_INSTRUCTIONS = """
